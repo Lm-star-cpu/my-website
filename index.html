@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity #8</title>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body { 
+            margin: 0; 
+            font-family: Arial, sans-serif; 
+            padding-top: 50px; 
+            background-color: #000;
+            color: #ffffff;
+        }
+        
+        h1 { 
+            color: #fff;
+            font-size: 50px; 
+            text-align: center;
+        }
+
+        h2 {
+            color: #f2e52e;
+            text-align: center; 
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+        
+        nav { 
+            position: fixed; 
+            top: 0; 
+            width: 100%; 
+            background: #750c0c; 
+            z-index: 100; 
+        }
+        
+        nav a { 
+            float: left; 
+            color: #f2e52e; 
+            padding: 12px 16px; 
+            text-decoration: none; 
+            transition: 0.3s; 
+        }
+
+        nav a:hover { 
+            background: #5a0909; 
+        }
+        
+        section { 
+            padding: 60px 20px; 
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        footer { 
+            background: #000; 
+            color: #fff; 
+            text-align: center; 
+            padding: 20px; 
+        }
+        
+        .circle-frame {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            border: 5px solid #fff;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            overflow: hidden;
+            animation: float 3s ease-in-out infinite;
+            margin: 0 auto; 
+        }
+
+        .circle-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Collapsible Details Styling */
+        details {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            padding: 15px;
+        }
+
+        summary {
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            outline: none;
+            transition: color 0.2s;
+        }
+
+        summary:hover {
+            color: #f2e52e;
+        }
+
+        /* Opening/closing animation */
+        .dropdown-body {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: max-height 0.4s ease-out, opacity 0.3s ease-out, margin-top 0.3s ease;
+        }
+
+        details[open] .dropdown-body {
+            max-height: 400px;
+            opacity: 1;
+            margin-top: 12px;
+        }
+
+        ul {
+            margin: 0;
+            padding-left: 20px;
+            color: #cccccc;
+        }
+
+        li {
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+
+        /* Media styling inside dropdowns */
+        .media-container {
+            text-align: center;
+        }
+
+        .media-container img {
+            max-width: 100%;
+            border-radius: 8px;
+        }
+
+        .media-container iframe {
+            width: 100%;
+            height: 250px;
+            border: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation Bar -->
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home">
+        <h1>Welcome to my Webpage</h1>
+        <div class="circle-frame">
+            <img src="Myimage.png" alt="Picture">
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2>✨ About Me ✨</h2>
+        
+        <details>
+            <summary>I am John Lesmar C. Ymon</summary>
+            <div class="dropdown-body">
+                <ul>
+                    <li>I am a Grade 10 Student</li>
+                    <li>I'm in Section Diamond</li>
+                    <li>I am 15 Years Old</li>
+                    <li>I was born on February 18, 2011</li>
+                </ul>
+            </div>
+        </details>
+        
+        <details>
+            <summary>My Hobbies</summary>
+            <div class="dropdown-body">
+                <ul>
+                    <li>I Like Playing Video Games</li>
+                    <li>I Love Watching Anime and Movies</li>
+                    <li>I Like to Hang Out with My Friends</li>
+                    <li>I Like to Sleep</li>
+                </ul>
+            </div>
+        </details>
+        
+        <details>
+            <summary>My Interests</summary>
+            <div class="dropdown-body">
+                <ul>
+                    <li>I'm Interested in Cooking</li>
+                    <li>I'm Interested in Machinery and Tech</li>
+                    <li>I'm Interested in Getting a Job</li>
+                    <li>I'm Interested in Theology</li>
+                </ul>
+            </div>
+        </details>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <h2>🖼️ Gallery 🖼️</h2>
+
+        <!-- Dropdown for Photos -->
+        <details>
+            <summary>Photos</summary>
+            <div class="dropdown-body">
+                <div class="media-container">
+                    <img src="Myimage.png" alt="My Photo">
+                </div>
+            </div>
+        </details>
+
+        <!-- Dropdown for Videos -->
+        <details>
+            <summary>Videos</summary>
+            <div class="dropdown-body">
+                <div class="media-container">
+                    <iframe src="https://www.youtube.com/embed/fJwreShv_Bw" title="YouTube video player" allowfullscreen></iframe>
+                </div>
+            </div>
+        </details>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2>📞 Contact Info 📞</h2>
+        
+        <details>
+            <summary>Phone Number</summary>
+            <div class="dropdown-body">
+                <ul>
+                    <li>09090909090</li>
+                </ul>
+            </div>
+        </details>
+        
+        <details>
+            <summary>Email</summary>
+            <div class="dropdown-body">
+                <ul>
+                    <li>fakeemail@gmail.com</li>
+                </ul>
+            </div>
+        </details>
+    
+    
+</body>
+</html>
